@@ -47,11 +47,11 @@ var app = builder.Build();
 app.UseExceptionHandler();  // Use exception handling middleware
 
 // Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
-{
+//if (app.Environment.IsProduction())
+//{
     app.UseSwagger();
     app.UseSwaggerUI();
-}
+//}
 
 app.UseHttpsRedirection();  // Redirect HTTP requests to HTTPS
 
@@ -64,5 +64,11 @@ app.UseAuthorization();  // Use authorization middleware
 app.MapControllers();  // Map controller endpoints
 
 app.MapHealthChecks("/health"); // Map health check endpoint
+
+app.MapGet("/", () => Results.Ok(new
+{
+    message = "Portfolio API is running successfully",
+    status = "Healthy"
+}));
 
 app.Run(); // Run the application
